@@ -37,6 +37,7 @@ class MainWindow(QMainWindow):
         self.scanning = False
 
         self.current_vulnerabilities = []
+        self._sqlmap_detected = False
 
     # ---------------- MENU BAR ----------------
     def _create_menu(self):
@@ -403,22 +404,47 @@ class MainWindow(QMainWindow):
     def update_output(self, text):
         current_tab = self.tabs.currentIndex()
 
-        if "⚠" in text:
-            vuln = Vulnerability(
-                name="Detected Issue",
-                severity="Medium",
-                description=text,
-                impact="Potential security risk",
-                mitigation="Manual review required"
-            )
-            self.current_vulnerabilities.append(vuln)
-
+        # ---------- SQLMap detection ----------
         if current_tab == 0:
-           self.sql_output.append(text)
+            if "Parameter:" in text and "GET" in text:
+                self._sqlmap_detected = True
+
+                vuln = Vulnerability(
+                    name="SQL Injection",
+                    severity="High",
+                    description=text.strip(),
+                    impact="Allows attackers to manipulate database queries",
+                    mitigation="Use prepared statements and input validation"
+                )
+                self.current_vulnerabilities.append(vuln)
+
+            self.sql_output.append(text)
+
+        # ---------- ZAP ----------
         elif current_tab == 1:
-           self.xss_output.append(text)
+            if "Vulnerability:" in text:
+                vuln = Vulnerability(
+                    name="ZAP Finding",
+                    severity="Medium",
+                    description=text,
+                    impact="Potential web vulnerability",
+                    mitigation="Review ZAP recommendations"
+                )
+                self.current_vulnerabilities.append(vuln)
+
+         # ---------- Input Validation ----------
         elif current_tab == 2:
-           self.input_output.append(text)
+            if "⚠" in text:
+                vuln = Vulnerability(
+                    name="Input Validation Issue",
+                    severity="Medium",
+                    description=text,
+                    impact="Reflected input may indicate XSS or SQLi",
+                    mitigation="Sanitize and validate all user input"
+                )
+                self.current_vulnerabilities.append(vuln)
+
+            self.input_output.append(text)
 
     # ---------------- Report Generation ----------------
     def generate_report(self):
