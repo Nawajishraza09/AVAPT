@@ -79,7 +79,7 @@ The tool focuses on SQL Injection, XSS, CSRF, and Input Validation testing, with
 
 4️⃣ Run the Application (fbs)
 - fbs run, for more detail of "fman build system" please visite this site for reference:
-      https://build-system.fman.io/
+      https://build-system.fman.io/,
       https://github.com/mherrmann/fbs-tutorial
 
 # 📄 Reports
