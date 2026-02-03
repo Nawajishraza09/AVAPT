@@ -3,7 +3,7 @@ import time
 import os
 
 ZAP_PROXY = os.getenv("ZAP_PROXY", "http://127.0.0.1:8090")
-ZAP_API_KEY = os.getenv("ZAP_API_KEY", "uasua7bodoildho7snn7a1n6d7")
+ZAP_API_KEY = os.getenv("ZAP_API_KEY", " ")
 
 zap = ZAPv2(
     apikey=ZAP_API_KEY,
