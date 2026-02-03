@@ -1,0 +1,10 @@
+fbs-tutorial
+PyQt5
+PyQtWebEngine
+requests
+BeautifulSoup
+subprocess
+psutil
+zaproxy
+urllib3
+os
