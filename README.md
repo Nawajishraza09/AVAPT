@@ -97,10 +97,10 @@ The tool focuses on SQL Injection, XSS, CSRF, and Input Validation testing, with
 # 🎓 Academic Use
 
 - This project is suitable for:
-     Final-year major project
-     Cybersecurity / Information Security coursework
-     Demonstration of VAPT concepts
-     Secure software development studies
+     Final-year major project,
+     Cybersecurity / Information Security coursework,
+     Demonstration of VAPT concepts,
+     Secure software development studies.
 
 # 📌 Future Enhancements
 - Authentication testing
