@@ -6,7 +6,7 @@ from PyQt5.QtWidgets import (
 from PyQt5.QtCore import Qt, QUrl
 from PyQt5.QtGui import QFont
 
-from PyQt5.QtWebEngineWidgets import QWebEngineView
+from PyQt5.QtWebEngineWidgets import QWebEngineView, QWebEngineSettings
 
 import os
 
@@ -28,6 +28,13 @@ class MainWindow(QMainWindow):
 
         self._create_menu()
         self._create_main_layout()
+
+        profile = self.browser.page().profile()
+        profile.setHttpUserAgent(
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+            "AppleWebKit/537.36 (KHTML, like Gecko) "
+            "Chrome/120.0.0.0 Safari/537.36"
+        )
 
         self.refresh_reports()
 
@@ -165,6 +172,12 @@ class MainWindow(QMainWindow):
         # ---------------- Web Engine -----------------
         self.browser = QWebEngineView()
         self.browser.setUrl(QUrl("about:blank"))
+
+        settings = self.browser.settings()
+        settings.setAttribute(QWebEngineSettings.JavascriptEnabled, True)
+        settings.setAttribute(QWebEngineSettings.LocalStorageEnabled, True)
+        settings.setAttribute(QWebEngineSettings.WebGLEnabled, True)
+        settings.setAttribute(QWebEngineSettings.Accelerated2dCanvasEnabled, True)
 
         # ---------------- Output Console ----------------
         self.input_output = QTextEdit()
@@ -488,4 +501,3 @@ class MainWindow(QMainWindow):
            self.xss_output.clear()
         if hasattr(self, "input_output"):
            self.input_output.clear()
-
