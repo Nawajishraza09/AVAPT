@@ -368,8 +368,9 @@ class MainWindow(QMainWindow):
         self.set_browser_enabled(False)
 
         self.sql_thread = SQLMapThread(target)
-
+        
         self.sql_thread.output_signal.connect(self.update_output)
+        self.sql_thread.vuln_signal.connect(self.add_vulnerability)
         self.sql_thread.finished_signal.connect(self.sqlmap_finished)
 
         self.sql_thread.start()
@@ -387,6 +388,7 @@ class MainWindow(QMainWindow):
         self.zap_thread = ZAPThread(target)
 
         self.zap_thread.output_signal.connect(self.update_output)
+        self.zap_thread.vuln_signal.connect(self.add_vulnerability)
         self.zap_thread.finished_signal.connect(self.zap_finished)
 
         self.zap_thread.start()
@@ -414,49 +416,24 @@ class MainWindow(QMainWindow):
 
         self.input_output.append("\n[+] Input field testing completed.")
 
+    def add_vulnerability(self, vuln):
+        # Deduplication
+        for existing in self.current_vulnerabilities:
+            if existing.name == vuln.name and existing.description == vuln.description:
+                return
+
+        self.current_vulnerabilities.append(vuln)
+
     def update_output(self, text):
         current_tab = self.tabs.currentIndex()
 
-        # ---------- SQLMap detection ----------
         if current_tab == 0:
-            if "Parameter:" in text and "GET" in text:
-                self._sqlmap_detected = True
-
-                vuln = Vulnerability(
-                    name="SQL Injection",
-                    severity="High",
-                    description=text.strip(),
-                    impact="Allows attackers to manipulate database queries",
-                    mitigation="Use prepared statements and input validation"
-                )
-                self.current_vulnerabilities.append(vuln)
-
             self.sql_output.append(text)
 
-        # ---------- ZAP ----------
         elif current_tab == 1:
-            if "Vulnerability:" in text:
-                vuln = Vulnerability(
-                    name="ZAP Finding",
-                    severity="Medium",
-                    description=text,
-                    impact="Potential web vulnerability",
-                    mitigation="Review ZAP recommendations"
-                )
-                self.current_vulnerabilities.append(vuln)
+            self.xss_output.append(text)
 
-         # ---------- Input Validation ----------
         elif current_tab == 2:
-            if "⚠" in text:
-                vuln = Vulnerability(
-                    name="Input Validation Issue",
-                    severity="Medium",
-                    description=text,
-                    impact="Reflected input may indicate XSS or SQLi",
-                    mitigation="Sanitize and validate all user input"
-                )
-                self.current_vulnerabilities.append(vuln)
-
             self.input_output.append(text)
 
     # ---------------- Report Generation ----------------
@@ -501,3 +478,4 @@ class MainWindow(QMainWindow):
            self.xss_output.clear()
         if hasattr(self, "input_output"):
            self.input_output.clear()
+
