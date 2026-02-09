@@ -2,7 +2,7 @@ fbs-tutorial
 PyQt5
 PyQtWebEngine
 requests
-BeautifulSoup
+BeautifulSoup4
 subprocess
 psutil
 zaproxy
