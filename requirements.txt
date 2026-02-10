@@ -3,7 +3,6 @@ PyQt5
 PyQtWebEngine
 requests
 BeautifulSoup4
-subprocess
 psutil
 zaproxy
 urllib3
