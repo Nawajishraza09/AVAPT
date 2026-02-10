@@ -406,6 +406,7 @@ class MainWindow(QMainWindow):
         self.input_thread = InputTestThread(target)
 
         self.input_thread.output_signal.connect(self.update_output)
+        self.input_thread.vuln_signal.connect(self.add_vulnerability)
         self.input_thread.finished_signal.connect(self.input_test_finished)
 
         self.input_thread.start()
