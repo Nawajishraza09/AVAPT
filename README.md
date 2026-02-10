@@ -78,7 +78,7 @@ The tool focuses on SQL Injection, XSS, CSRF, and Input Validation testing, with
 - pip install -r requirements.txt
 
 4️⃣ Run the Application (fbs)
-- Before running the program please the path for both SQLMap and ZAP, and ZAP must be running in daemon mode "zap.bat -daemon -port -8090 apikey=your_zap_apikey"
+- Before running the program please view the path for both SQLMap and ZAP, and ZAP must be running in daemon mode "zap.bat -daemon -port -8090 apikey=your_zap_apikey"
 - fbs run, for more detail of "fman build system" please visite this site for reference:
       https://build-system.fman.io/,
       https://github.com/mherrmann/fbs-tutorial
