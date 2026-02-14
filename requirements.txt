@@ -6,3 +6,4 @@ BeautifulSoup4
 psutil
 zaproxy
 urllib3
+os
